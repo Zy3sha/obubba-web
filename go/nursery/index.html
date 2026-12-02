@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, follow"/>
+  <title>Open OBubba</title>
+  <meta property="og:title" content="OBubba: baby care handover for nurseries"/>
+  <meta property="og:url" content="https://obubba.com/go/nursery"/>
+  <meta property="og:image" content="https://obubba.com/og-image.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+  <!-- Nursery pilot link (Growth Pack task 8, Manager OK 2 Dec 2026). Printed on the handover sheet as
+       obubba.com/go/nursery?s=n01-{town}. ?s= is a nursery code (letters, numbers, dashes, max 40) and becomes
+       utm_content, so each nursery's visits and installs can be counted. No code: utm_content=handover_sheet. -->
+  <meta http-equiv="refresh" content="0; url=/baby-care-handover-app.html?utm_source=nursery&amp;utm_medium=partner&amp;utm_campaign=nursery_pilot&amp;utm_content=handover_sheet"/>
+  <script>(function(){var s=String(new URLSearchParams(location.search).get('s')||'').toLowerCase();var c=/^[a-z0-9-]{1,40}$/.test(s)?s:'handover_sheet';location.replace('/baby-care-handover-app.html?utm_source=nursery&utm_medium=partner&utm_campaign=nursery_pilot&utm_content='+encodeURIComponent(c));})();</script>
+</head>
+<body style="background:#031127;color:#fff8ed;font-family:system-ui,sans-serif;text-align:center;padding:40px">
+  <p><a style="color:#D6C4F2" href="/baby-care-handover-app.html?utm_source=nursery&amp;utm_medium=partner&amp;utm_campaign=nursery_pilot&amp;utm_content=handover_sheet">Open OBubba</a></p>
+</body>
+</html>
