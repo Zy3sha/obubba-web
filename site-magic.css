@@ -178,6 +178,8 @@ body:has(.g-page){background:linear-gradient(180deg,var(--ob-night-deep) 0,var(-
    Long-form reading (articles, topics, blog index): the day world
    ===================================================================== */
 .blog-post main,.blog-index main,body.ob-day main{background:var(--ob-day)}
+/* The care note is written for the dark pages; on a pale page it takes the dark ink (13:1 on --ob-day). */
+.blog-post main .care-note,.blog-index main .care-note,body.ob-day main .care-note{color:var(--ob-day-ink);border-color:var(--ob-day-line)}
 .rich-text{color:var(--ob-day-ink)}
 .rich-text a,.ob-day-surface a{color:var(--ob-lilac-deep);font-weight:700}
 .rich-text :focus-visible,.ob-day-surface :focus-visible{outline-color:var(--ob-lilac-deep)}
