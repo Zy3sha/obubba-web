@@ -202,12 +202,17 @@
   </url>
   <url>
     <loc>https://obubba.com/about.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://obubba.com/editorial-policy.html</loc>
     <lastmod>2026-11-16</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://obubba.com/contact.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -777,12 +782,12 @@
   </url>
   <url>
     <loc>https://obubba.com/best-pregnancy-tracker-app.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://obubba.com/gifts-for-new-mums.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
