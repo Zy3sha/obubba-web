@@ -29,6 +29,21 @@
     return !!m && d.getMonth() + 1 === m && d.getDate() >= from && d.getDate() <= to;
   }
   function text(el, value) { if (el) el.textContent = value; }
+  // Show the chosen e-card art (owner 3 Dec 2026): '' is the everyday locket,
+  // 'xmas-red' and 'xmas-gold' the Christmas lockets. Every .gift-ecard on the page follows.
+  var CARD_ART = { christmas_red: 'xmas-red', christmas_gold: 'xmas-gold' };
+  function setCardArt(art) {
+    var base = '/gift/card/egift-card' + (art ? '-' + art : '');
+    Array.prototype.forEach.call(document.querySelectorAll('img.gift-ecard'), function (img) {
+      img.setAttribute('src', base + '-1200.jpg');
+      var pic = img.parentNode;
+      if (pic && pic.tagName === 'PICTURE') {
+        Array.prototype.forEach.call(pic.querySelectorAll('source'), function (src) {
+          src.setAttribute('srcset', base + '-836.webp 836w, ' + base + '-1672.webp 1672w');
+        });
+      }
+    });
+  }
 
   function call(path, options) {
     var controller = typeof AbortController === 'function' ? new AbortController() : null;
@@ -133,8 +148,11 @@
     var designSet = $('gift-design');
     if (designSet && inXmasWindow(designSet)) {
       show(designSet, true);
-      var pick = $('gift-design-xmas');
-      if (pick) pick.checked = true;
+      var pick = $('gift-design-xmas-red');
+      if (pick) { pick.checked = true; setCardArt('xmas-red'); }
+      Array.prototype.forEach.call(designSet.querySelectorAll('input[name="cardDesign"]'), function (r) {
+        r.addEventListener('change', function () { if (r.checked) setCardArt(r.getAttribute('data-card-art') || ''); });
+      });
     }
 
     form.addEventListener('submit', function (event) {
@@ -147,11 +165,11 @@
       if (buyer && !buyer.checkValidity()) { buyer.reportValidity(); buyer.focus(); return; }
       var them = !toMe || !toMe.checked;
       var design = $('gift-design');
-      var xmasPick = $('gift-design-xmas');
+      var picked = design && !design.hidden ? design.querySelector('input[name="cardDesign"]:checked') : null;
       var body = {
-        // The buyer's choice of card front. Only offered in the Christmas
-        // window; outside it every gift is the everyday design.
-        cardDesign: design && !design.hidden && xmasPick && xmasPick.checked ? 'christmas' : 'everyday',
+        // The buyer's choice of card front: christmas_red, christmas_gold or
+        // everyday. Only offered in the Christmas window; otherwise everyday.
+        cardDesign: picked && CARD_ART[picked.value] ? picked.value : 'everyday',
         currency: currency(),
         buyerEmail: (($('gift-buyer-email') || {}).value || '').trim(),
         months: cfg.months || 12,
@@ -193,6 +211,8 @@
         if (r && r.ok && r.used) { only('used'); return; }
         if (!r || !r.ok || !r.code) { only('failed'); return; }
         text($('scratch-code'), r.code);
+        // The card they were given; anything unknown shows the everyday locket.
+        setCardArt(CARD_ART[r.cardDesign] || '');
         if (r.recipientName) text($('reveal-name'), r.recipientName);
         show($('reveal-name-line'), !!r.recipientName);
         if (r.message) { text($('reveal-message'), r.message); show($('reveal-from'), true); }
@@ -208,7 +228,7 @@
           // travels to the two card sizes.
           a.href = a.getAttribute('data-card-link') + '#code=' + encodeURIComponent(r.code) +
             (r.recipientName ? '&for=' + encodeURIComponent(r.recipientName) : '') +
-            (r.cardDesign === 'christmas' || r.cardDesign === 'everyday' ? '&design=' + r.cardDesign : '');
+            (r.cardDesign === 'everyday' ? '&design=everyday' : '');
         });
         only('card');
         scratch();

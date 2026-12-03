@@ -214,7 +214,7 @@
   }
   </style>
 
-  <link rel="stylesheet" href="/gift/gift.css?v=20261122a"/>
+  <link rel="stylesheet" href="/gift/gift.css?v=20261203a"/>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -472,15 +472,19 @@
               <label for="gift-send-me">Send it to me, to print or pass on</label>
             </div>
           </fieldset>
-          <fieldset id="gift-design" hidden>
+          <fieldset id="gift-design" hidden data-xmas-month="12" data-xmas-from="1" data-xmas-to="26">
             <legend>Card design</legend>
             <div class="gift-choice">
-              <input type="radio" name="cardDesign" id="gift-design-xmas" value="christmas"/>
-              <label for="gift-design-xmas">Christmas design</label>
+              <input type="radio" name="cardDesign" id="gift-design-xmas-red" value="christmas_red" data-card-art="xmas-red"/>
+              <label for="gift-design-xmas-red">Christmas: red ribbon</label>
             </div>
             <div class="gift-choice">
-              <input type="radio" name="cardDesign" id="gift-design-everyday" value="everyday"/>
-              <label for="gift-design-everyday">Everyday design</label>
+              <input type="radio" name="cardDesign" id="gift-design-xmas-gold" value="christmas_gold" data-card-art="xmas-gold"/>
+              <label for="gift-design-xmas-gold">Christmas: gold ribbon</label>
+            </div>
+            <div class="gift-choice">
+              <input type="radio" name="cardDesign" id="gift-design-everyday" value="everyday" data-card-art=""/>
+              <label for="gift-design-everyday">The locket card</label>
             </div>
           </fieldset>
           <div class="gift-field">
@@ -625,8 +629,8 @@
     </div>
   </footer>
 
-<script src="/gift/config.js?v=20261122a"></script>
-<script src="/gift/gift.js?v=20261122a" defer></script>
+<script src="/gift/config.js?v=20261203a"></script>
+<script src="/gift/gift.js?v=20261203a" defer></script>
 <script src="/site-magic.js?v=20261022" defer></script>
 </body>
 </html>
