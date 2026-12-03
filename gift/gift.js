@@ -31,9 +31,8 @@
   function text(el, value) { if (el) el.textContent = value; }
   // Show the chosen e-card art (owner 3 Dec 2026): '' is the everyday locket,
   // 'xmas-red' and 'xmas-gold' the Christmas lockets. Every .gift-ecard on the page follows.
-  // OWNER 3 Dec 2026 (later the same day): one card everywhere, the video locket.
-  // Re-add keys here only with her approval.
-  var CARD_ART = {};
+  // OWNER 3 Dec 2026 (latest): Christmas buyers get the red or gold Christmas locket.
+  var CARD_ART = { christmas_red: 'xmas-red', christmas_gold: 'xmas-gold' };
   function setCardArt(art) {
     var base = '/gift/card/egift-card' + (art ? '-' + art : '');
     Array.prototype.forEach.call(document.querySelectorAll('img.gift-ecard'), function (img) {
@@ -151,10 +150,9 @@
     if (designSet && inXmasWindow(designSet)) {
       show(designSet, true);
       var pick = $('gift-design-xmas-red');
-      if (pick) { pick.checked = true; setCardArt('xmas-red'); }
-      Array.prototype.forEach.call(designSet.querySelectorAll('input[name="cardDesign"]'), function (r) {
-        r.addEventListener('change', function () { if (r.checked) setCardArt(r.getAttribute('data-card-art') || ''); });
-      });
+      // The page's own card picture stays the video locket (owner 3 Dec); the choice
+      // only changes what the recipient gets on the reveal page and in the email.
+      if (pick) pick.checked = true;
     }
 
     form.addEventListener('submit', function (event) {
