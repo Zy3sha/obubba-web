@@ -31,7 +31,9 @@
   function text(el, value) { if (el) el.textContent = value; }
   // Show the chosen e-card art (owner 3 Dec 2026): '' is the everyday locket,
   // 'xmas-red' and 'xmas-gold' the Christmas lockets. Every .gift-ecard on the page follows.
-  var CARD_ART = { christmas_red: 'xmas-red', christmas_gold: 'xmas-gold' };
+  // OWNER 3 Dec 2026 (later the same day): one card everywhere, the video locket.
+  // Re-add keys here only with her approval.
+  var CARD_ART = {};
   function setCardArt(art) {
     var base = '/gift/card/egift-card' + (art ? '-' + art : '');
     Array.prototype.forEach.call(document.querySelectorAll('img.gift-ecard'), function (img) {
