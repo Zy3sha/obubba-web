@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
   <title id="title">How OBubba free access and Premium fit together</title>
-  <desc id="desc">A vertical map showing free core tracking as the permanent foundation, automatic Premium access during pregnancy and the first two corrected months, a deferred fourteen-day trial, and the optional paid Premium layer.</desc>
+  <desc id="desc">A vertical map showing free core tracking as the permanent foundation, free Premium during pregnancy and until the baby is 8 weeks old (corrected age), or 14 days of free Premium for families with an older baby, whichever ends later, and the optional paid Premium layer.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#071b36"/>
@@ -39,7 +39,7 @@
   <text x="90" y="112" fill="#f4d47d" font-family="Nunito, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="4">OBUBBA, WITHOUT THE GUESSWORK</text>
   <text x="90" y="180" fill="#fffaf0" font-family="Georgia, serif" font-size="56" font-weight="700">Free is the foundation.</text>
   <text x="90" y="240" fill="#fffaf0" font-family="Georgia, serif" font-size="56" font-weight="700">Premium is the deeper layer.</text>
-  <text x="90" y="292" fill="#c9d5e5" font-family="Nunito, Arial, sans-serif" font-size="25">The trial waits until the pregnancy and early-newborn gift has finished.</text>
+  <text x="90" y="292" fill="#c9d5e5" font-family="Nunito, Arial, sans-serif" font-size="25">Premium is free for 14 days, and longer for newborns.</text>
 
   <g filter="url(#shadow)">
     <rect x="76" y="350" width="1048" height="264" rx="38" fill="url(#free)"/>
@@ -61,8 +61,8 @@
     <circle cx="153" cy="757" r="43" fill="#4d3820"/>
     <path d="M153 731c-20 0-31 16-31 31 0 25 31 42 31 42s31-17 31-42c0-15-11-31-31-31z" fill="#f4cf77"/>
     <text x="220" y="748" fill="#4d3820" font-family="Nunito, Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="3">PREMIUM, ON OBUBBA</text>
-    <text x="220" y="799" fill="#4d3820" font-family="Georgia, serif" font-size="40" font-weight="700">Pregnancy + first two corrected months</text>
-    <text x="220" y="844" fill="#6b5230" font-family="Nunito, Arial, sans-serif" font-size="31">Automatic · no purchase · the trial waits</text>
+    <text x="220" y="799" fill="#4d3820" font-family="Georgia, serif" font-size="40" font-weight="700">Pregnancy + until 8 weeks (corrected age)</text>
+    <text x="220" y="844" fill="#6b5230" font-family="Nunito, Arial, sans-serif" font-size="31">Automatic · no purchase</text>
   </g>
 
   <path d="M600 908v58" stroke="#d6c4fb" stroke-width="5" stroke-linecap="round"/>
@@ -73,8 +73,8 @@
     <circle cx="153" cy="1048" r="43" fill="#3c315f"/>
     <path d="M153 1025v26l19 13" fill="none" stroke="#eadfff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="153" cy="1048" r="28" fill="none" stroke="#eadfff" stroke-width="6"/>
-    <text x="220" y="1038" fill="#352b57" font-family="Nunito, Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="3">THEN, IF ELIGIBLE</text>
-    <text x="220" y="1089" fill="#352b57" font-family="Georgia, serif" font-size="42" font-weight="700">One-time 14-day Premium trial</text>
+    <text x="220" y="1038" fill="#352b57" font-family="Nunito, Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="3">OR, IF YOUR BABY IS OLDER</text>
+    <text x="220" y="1089" fill="#352b57" font-family="Georgia, serif" font-size="42" font-weight="700">14 days of Premium free</text>
     <text x="220" y="1135" fill="#5a4c7a" font-family="Nunito, Arial, sans-serif" font-size="31">Test timing · guidance · Luna · plans</text>
   </g>
 
