@@ -7,6 +7,7 @@ const I = JSON.parse(document.getElementById('g-i18n')?.textContent || '{}');
 const ui = I.ui || {};
 const tool = I.tool || {};
 const out = tool.out || {};
+const bedtimeLanding = document.querySelector('[data-product-cta=bedtime_calculator]');
 const H24 = I.lang && I.lang !== 'en';
 const fill = (s, v) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ''));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,6 +35,15 @@ const R = {
   },
   'bedtime-calculator'(f) {
     const r = E.bedtimeFrom(+f.age.value, toMin(f.last.value) ?? 930);
+    if (bedtimeLanding) {
+      const first = clock(r.earliest);
+      const last = clock(r.latest);
+      const windowText = first === last ? `Around ${first}` : `${first} – ${last}`;
+      const reminder = +f.age.value <= 6
+        ? 'Newborn sleep can be irregular. Follow feeding and comfort cues first.'
+        : 'Use this as a guide and follow your baby’s sleepy cues.';
+      return `<div class="g-stats">${big('Suggested bedtime window', windowText)}</div><p>${reminder}</p>`;
+    }
     return `<div class="g-stats">${big(out.earliest, clock(r.earliest))}${big(out.ideal, clock(r.ideal))}${big(out.latest, clock(r.latest))}</div><p>${esc(out.note)}</p>`;
   },
   'baby-sleep-needs-calculator'(f) {
@@ -117,17 +127,52 @@ const track = (name, slug) => { try { window.gtag?.('event', name, { tool: slug,
 
 document.querySelectorAll('form.g-form').forEach((form) => {
   const slug = form.dataset.tool; const box = form.parentElement.querySelector('.g-result');
-  const run = (save) => { const html = R[slug]?.(form); if (!html) return; box.innerHTML = html + actions(); box.hidden = false; if (save) writeState(form); };
-  form.addEventListener('submit', (e) => { e.preventDefault(); run(true); track('tool_use', slug); });
+  const resultCta = slug === 'bedtime-calculator' ? bedtimeLanding : null;
+  const run = (save) => {
+    if (resultCta && !form.last.validity.valid) {
+      box.hidden = true;
+      resultCta.hidden = true;
+      return false;
+    }
+    const html = R[slug]?.(form);
+    if (!html) return false;
+    box.innerHTML = html + actions();
+    box.hidden = false;
+    if (save && !resultCta) writeState(form);
+    return true;
+  };
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (run(true) && resultCta && !document.documentElement.classList.contains('g-embed')) {
+      resultCta.hidden = false;
+      resultCta.dispatchEvent(new Event('ob-calculator-completed'));
+    }
+    track('tool_use', slug);
+  });
   // Live update once the parent has asked once, so changing an input re-plans instantly.
-  form.addEventListener('change', () => { if (!box.hidden) run(true); });
+  form.addEventListener('change', () => { if (!box.hidden || (resultCta && box.hasChildNodes())) {
+    const show = run(true);
+    if (show && resultCta && !document.documentElement.classList.contains('g-embed')) resultCta.hidden = false;
+  } });
   box.addEventListener('click', async (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
-    const link = location.href.replace(/[?&]embed=1/, '');
+    let link = location.href.replace(/[?&]embed=1/, '');
+    if (resultCta) {
+      const state = new URLSearchParams({ age: form.age.value, last: form.last.value });
+      link = `${location.origin}${location.pathname}#bedtime?${state}`;
+    }
     if (act === 'share') { try { await navigator.share({ title: document.title, text: ui.shareText, url: link }); track('tool_share', slug); } catch {} }
     if (act === 'copy') { try { await navigator.clipboard.writeText(link); e.target.textContent = ui.linkCopied; track('tool_copy_link', slug); } catch {} }
     if (act === 'print') { track('tool_print', slug); window.print(); }
   });
+  if (resultCta) {
+    const { age, last } = window.obBedtimeShareState || {};
+    if ([...form.age.options].some((option) => option.value === age)) form.age.value = age;
+    if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(last || '')) form.last.value = last;
+    const embedded = document.documentElement.classList.contains('g-embed');
+    if ((age || last || embedded) && run(false) && !embedded) resultCta.hidden = false;
+    return;
+  }
   const restored = readState(form);
   if (restored || ['wake-window-calculator', 'baby-sleep-schedule-maker', 'baby-sleep-needs-calculator', 'sleep-regression-checker', 'bedtime-calculator'].includes(slug)) run(false);
 });
