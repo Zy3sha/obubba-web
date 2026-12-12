@@ -87,7 +87,7 @@
   <g transform="translate(848 157)" filter="url(#shadow)">
     <rect width="284" height="393" rx="28" fill="#0c2342" stroke="url(#accent)" stroke-width="2"/>
     <text x="24" y="42" fill="#f7e7cb" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800">3 · Show the rhythm</text>
-    <text x="24" y="69" fill="#aebfd6" font-family="Inter,Arial,sans-serif" font-size="14">Oliver’s typical day · 14 days</text>
+    <text x="24" y="69" fill="#aebfd6" font-family="Inter,Arial,sans-serif" font-size="14">Leo’s typical day · 14 days</text>
     <g font-family="Inter,Arial,sans-serif" font-size="15">
       <line x1="24" y1="111" x2="260" y2="111" stroke="#385476"/>
       <text x="26" y="101" fill="#f6e6cc">☀  Wake</text><text x="256" y="101" text-anchor="end" fill="#efd083" font-weight="800">~6:50am</text>

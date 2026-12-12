@@ -309,7 +309,7 @@
 <p>That saved object contains:</p>
 <ul><li>the Monday that starts the week</li><li>six planned recipes</li><li>each recipe’s emoji, detected allergens and iron-rich flag</li><li>whether each recipe was marked tried</li><li>the derived shopping items</li><li>whether each item was marked in the basket</li></ul>
 <p>The provider reads and writes that object directly through `sharedPreferencesProvider`. It never calls `ChildSyncRepository`, never places the plan in the shared child blob and never writes a Firestore plan document.</p>
-<p>Child-scoped is therefore not the same as family-synced. The child code prevents Oliver’s plan appearing under Maya on one phone; it does not move Oliver’s plan to another phone that joined the same code.</p>
+<p>Child-scoped is therefore not the same as family-synced. The child code prevents Leo’s plan appearing under Maya on one phone; it does not move Leo’s plan to another phone that joined the same code.</p>
 <h2>What Family sharing genuinely shares</h2>
 <figure><img src="/obubba-shared-care-live-sync-app.webp" alt="The current OBubba connection screen explaining that Connect—live sync links another phone to the same changing baby record, while importing a copy creates a separate snapshot." loading="lazy"/><figcaption>A genuine product capture. Live sync connects the child record used by real care entries; not every local preference elsewhere in the app automatically becomes shared state.</figcaption></figure>
 <p>The Family sharing flow connects another installation to the child’s live sync code. A normal solids save goes through the same repository as feeds, naps, nappies and other dated events.</p>

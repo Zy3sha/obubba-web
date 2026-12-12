@@ -283,10 +283,10 @@
 
       <p>You hand the baby over, walk into a meeting, then wonder: <strong>Did the nap finally happen?</strong> Or your partner is settling upstairs and you cannot remember whether the sleep timer was started.</p>
 <p>In OBubba’s current app, you can ask Luna:</p>
-<ul><li>“Is Oliver asleep?”</li><li>“Is she awake yet?”</li><li>“What’s my baby doing right now?”</li></ul>
+<ul><li>“Is Leo asleep?”</li><li>“Is she awake yet?”</li><li>“What’s my baby doing right now?”</li></ul>
 <p>Luna now answers from the selected baby’s live OBubba record. If a nap or night-sleep timer is open, the reply says the baby is asleep. If there is no open timer but a recent wake or completed sleep exists, Luna says the baby is awake and can place the elapsed awake time beside an age-aware starting wake window. With too little evidence, it refuses to guess.</p>
 <p>There is one essential translation:</p>
-<p>&gt; <strong>“Oliver is asleep” means “OBubba has an open sleep timer for Oliver.” It is a reading of the family’s log—not camera, microphone, wearable or medical confirmation.</strong></p>
+<p>&gt; <strong>“Leo is asleep” means “OBubba has an open sleep timer for Leo.” It is a reading of the family’s log—not camera, microphone, wearable or medical confirmation.</strong></p>
 <p>That honest boundary is what makes the feature useful rather than creepy. Luna turns a scattered day log into a one-sentence handover, while leaving real-world observation and safer-sleep decisions with the carer.</p>
 <h2>The 30-second answer</h2>
 <div class="table-scroll"><table>
@@ -304,22 +304,22 @@
 <figure><img src="/obubba-luna-live-status-logic.svg" alt="How Luna answers a live-status question: safety language is checked first, then the app reads the selected baby’s current log and returns asleep, awake or not enough evidence without calling a generative model." loading="lazy"/><figcaption>The current decision path. Luna reads an open timer or today’s latest wake anchor; it does not observe the baby through a camera or infer an unseen state.</figcaption></figure>
 <h2>Where to ask Luna</h2>
 <p>Open <strong>Luna</strong> and type the question into <strong>Message Luna…</strong>. The new handler recognises several natural forms, including:</p>
-<ul><li>“What’s Oliver doing now?”</li><li>“What is she up to?”</li><li>“Is Oliver asleep?”</li><li>“Is she awake yet?”</li><li>“Is he down for a nap now?”</li><li>“What’s happening at the moment?”</li></ul>
+<ul><li>“What’s Leo doing now?”</li><li>“What is she up to?”</li><li>“Is Leo asleep?”</li><li>“Is she awake yet?”</li><li>“Is he down for a nap now?”</li><li>“What’s happening at the moment?”</li></ul>
 <p>The recognition is deliberately narrow. A question such as <strong>“Is she sleeping through the night?”</strong> is not treated as a request for the current timer state. Neither is <strong>“How many naps should he have?”</strong> Those remain pattern or advice questions.</p>
 <p>This prevents the word “sleeping” from swallowing every sleep question into a live-status answer.</p>
-<figure><img src="/obubba-luna-is-baby-asleep-app.jpg" alt="The genuine OBubba Luna screen answering “Is Oliver asleep?” with “Oliver is asleep right now — there’s an open sleep timer going.”" loading="lazy"/><figcaption>A current capture using fictional review data. The response states the evidence in the answer itself: an open sleep timer is running.</figcaption></figure>
+<figure><img src="/obubba-luna-is-baby-asleep-app.jpg" alt="The genuine OBubba Luna screen answering “Is Leo asleep?” with “Leo is asleep right now — there’s an open sleep timer going.”" loading="lazy"/><figcaption>A current capture using fictional review data. The response states the evidence in the answer itself: an open sleep timer is running.</figcaption></figure>
 <h2>What happens when an open timer exists</h2>
 <p>Luna scans today’s entries for either:</p>
 <ul><li>type `nap`, or</li><li>type `sleep`</li></ul>
 <p>The entry must have a start time at or before now and no end time. If any entry meets those conditions, the live verdict becomes <strong>asleep</strong>.</p>
 <p>The returned sentence is:</p>
-<p><strong>“Oliver is asleep right now — there’s an open sleep timer going.”</strong></p>
+<p><strong>“Leo is asleep right now — there’s an open sleep timer going.”</strong></p>
 <p>That second half is excellent product copy because it exposes the evidence rather than hiding it behind “Luna knows”. A parent can immediately challenge the answer: <em>Did we actually start that timer? Did somebody forget to stop it?</em></p>
 <p>The answer does not try to identify sleep stage, depth, movement, breathing or whether the baby has briefly stirred. It does not distinguish a nap from night sleep in the headline. It simply reports the state of the open log.</p>
 <h3>What if the timer is stale?</h3>
 <p>If a parent forgot to stop yesterday’s or today’s timer, the live answer can be wrong about the baby in front of them. The same is true in reverse: a sleeping baby with no timer will not be magically detected.</p>
 <p>That is not a reason to abandon the feature. It is a reason to phrase the answer even more precisely:</p>
-<p><strong>“OBubba’s timer says Oliver is asleep.”</strong></p>
+<p><strong>“OBubba’s timer says Leo is asleep.”</strong></p>
 <p>The app should also offer <strong>Stop or edit timer</strong> directly beneath a live-status answer, making correction easier than navigating back to Track.</p>
 <h2>How Luna decides the baby is awake</h2>
 <p>When there is no open sleep timer, Luna looks for the most recent eligible awake anchor today:</p>
@@ -328,8 +328,8 @@
 <p>If age is available, the app gets its age-aware starting wake-window range and classifies the current point with a ten-minute buffer:</p>
 <ul><li>more than 10 minutes below the minimum — <strong>still early / probably not ready</strong>;</li><li>inside the range plus buffer — <strong>ready / in the sweet spot</strong>;</li><li>more than 10 minutes above the maximum — <strong>a little past the usual window</strong>.</li></ul>
 <p>The answer can then say:</p>
-<p><strong>“Oliver is awake and right in the sweet spot of the wake window.”</strong></p>
-<p>Its evidence line shows how long Oliver has been awake and the age-aware starting range.</p>
+<p><strong>“Leo is awake and right in the sweet spot of the wake window.”</strong></p>
+<p>Its evidence line shows how long Leo has been awake and the age-aware starting range.</p>
 <p>This is helpful arithmetic, not proof of tiredness. The live-status context uses an age-based starting window, not every signal in OBubba’s richer adaptive prediction path. A feed, teething discomfort, illness, a short previous nap or the baby’s behaviour may matter more than the label.</p>
 <p>The <a href="https://www.nhs.uk/best-start-in-life/baby/baby-basics/newborn-and-baby-sleeping-advice-for-parents/your-babys-sleep-patterns/" target="_blank" rel="noopener noreferrer">NHS notes that babies differ and their sleep patterns change as they grow</a>. “Ready” should therefore mean <strong>the logged timing has entered a plausible starting zone</strong>, not “the app has determined that sleep must begin now”.</p>
 <h2>What appears under “Why Luna thinks this”</h2>
@@ -347,7 +347,7 @@
 <h2>What happens when the evidence is missing</h2>
 <p>Luna has two honest fallback states.</p>
 <p>If nothing is logged for the baby today:</p>
-<p><strong>“Nothing’s logged for Oliver yet today, so I can’t give a live read.”</strong></p>
+<p><strong>“Nothing’s logged for Leo yet today, so I can’t give a live read.”</strong></p>
 <p>If the day contains logs but there is no open timer or recent eligible wake:</p>
 <p><strong>“I don’t have a confident live read this moment.”</strong></p>
 <p>Both answers suggest logging a wake or starting a nap. Neither invents a state from a generic routine, yesterday’s bedtime or the baby’s age.</p>
@@ -357,7 +357,7 @@
 <p>The intent is marked deterministic and excluded from model escalation. The app already has the evidence it needs:</p>
 <ol><li>open timer or no open timer;</li><li>latest wake anchor;</li><li>elapsed phone-clock time;</li><li>last milk feed;</li><li>completed naps and daytime sleep.</li></ol>
 <p>A model would not improve those facts. It could only paraphrase them, drift from them or claim certainty the log does not possess.</p>
-<p>This also means asking <strong>“Is Oliver asleep?”</strong> does not need to send that question and the baby’s current log context to a third-party generative model. The answer is constructed inside the app’s rule engine.</p>
+<p>This also means asking <strong>“Is Leo asleep?”</strong> does not need to send that question and the baby’s current log context to a third-party generative model. The answer is constructed inside the app’s rule engine.</p>
 <p>That statement is specific to this live-status answer. It does not mean every Luna question follows the same processing route, nor does it mean the family’s OBubba records are never synced through the app’s separate data systems.</p>
 <h2>What Luna cannot see</h2>
 <p>The current source explicitly leaves the live-monitor note empty because there is no nursery-camera read in this build.</p>
@@ -371,7 +371,7 @@
 <h3>2. Grandparent care</h3>
 <p>A grandparent can ask a natural question instead of learning which chart or timer icon to interpret—provided the relevant log has reached that device.</p>
 <h3>3. Returning from work</h3>
-<p>“What’s Oliver doing now?” gives a small summary of sleep state, feed recency and naps before the parent walks through the door.</p>
+<p>“What’s Leo doing now?” gives a small summary of sleep state, feed recency and naps before the parent walks through the door.</p>
 <h3>4. Exhausted arithmetic</h3>
 <p>The app calculates elapsed awake time from the latest logged wake or sleep end. Nobody has to subtract 10:42 from 13:07 while holding a fussy baby.</p>
 <h3>5. Catching a bad log</h3>
@@ -391,11 +391,11 @@
 <h2>What OBubba should improve next</h2>
 <p>The new intent fixes a surprisingly common assistant failure: simple present-tense questions previously fell into general search and could match an unrelated help card. The deterministic route is the right foundation. To make it best-in-class, OBubba should now:</p>
 <ul><li>say <strong>“The OBubba timer says…”</strong> instead of asserting observed sleep;</li><li>show the timer’s start time and which carer/device last changed it;</li><li>add <strong>Stop</strong>, <strong>Edit start</strong> and <strong>Mark awake</strong> actions below the reply;</li><li>warn when an open timer is implausibly long;</li><li>show when the supporting record last synced;</li><li>distinguish <strong>nap timer</strong> from <strong>night-sleep timer</strong>;</li><li>make “Why Luna thinks this” open by default for a first live-status question;</li><li>label the wake window as an age-aware starting range, not a verdict;</li><li>use the same personalised/contextual wake-window source as Track where appropriate;</li><li>let the parent ask “What changed since I left?” for a concise handover delta;</li><li>provide a tappable route to the exact underlying logs;</li><li>localise the answer and recognised question patterns across every supported app language;</li><li>keep the no-model path as the feature grows.</li></ul>
-<p>The north-star version would answer: <strong>“OBubba’s nap timer has been open since 1:12pm, started by Sam. Last synced 30 seconds ago. Oliver has had one completed nap today.”</strong> That is transparent, useful and easy to correct.</p>
+<p>The north-star version would answer: <strong>“OBubba’s nap timer has been open since 1:12pm, started by Sam. Last synced 30 seconds ago. Leo has had one completed nap today.”</strong> That is transparent, useful and easy to correct.</p>
 <h2>The honest verdict</h2>
 <p>“What’s my baby doing now?” sounds like a futuristic AI feature. OBubba’s implementation is better because it is less magical.</p>
 <p>Luna checks a small set of facts the family already recorded, uses a tightly scoped intent, bypasses generic search, avoids the generative-model path and admits when the evidence is missing. The answer is quick because no intelligence theatre is required.</p>
-<p>Its biggest weakness is wording. An open timer proves what the app currently records, not what the baby is physiologically doing. Change <strong>“Oliver is asleep”</strong> to <strong>“Oliver’s sleep timer is running”</strong>, add one-tap correction and the feature becomes a trustworthy shared-care shortcut.</p>
+<p>Its biggest weakness is wording. An open timer proves what the app currently records, not what the baby is physiologically doing. Change <strong>“Leo is asleep”</strong> to <strong>“Leo’s sleep timer is running”</strong>, add one-tap correction and the feature becomes a trustworthy shared-care shortcut.</p>
 <p>That is exactly the kind of usefulness a parent should feel from OBubba: fewer screens, less arithmetic, no pretending the app can see through walls.</p>
 <p><strong><a href="/app.html">Ask Luna from your baby’s real day →</a></strong> — track sleep, feeds and wake time once, then turn the family log into calm answers without asking a generic chatbot to guess.</p>
 <h2>Frequently asked questions</h2>

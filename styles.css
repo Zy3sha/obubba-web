@@ -684,7 +684,7 @@ body.light-mode div[style*="borderRadius:22"][style*="padding:\"22px 18px\""],bo
 body.light-mode button[style*="borderRadius:16"][style*="padding:\"18px\""],body:not(.dark-mode) button[style*="borderRadius:16"][style*="padding:\"18px\""]{
   box-shadow:0 0 20px rgba(255,255,255,0.55),0 0 40px rgba(246,221,227,0.25),0 0 60px rgba(217,207,243,0.14),inset 0 1px 0 rgba(255,255,255,0.50)!important}
 
-/* Oliver images */
+/* Leo images */
 img[style*="borderRadius:20"][style*="width:100"]{box-shadow:0 0 20px rgba(255,255,255,0.5),0 0 40px rgba(246,221,227,0.25)!important}
 
 /* ═══ NO TRANSITIONS on glass elements — instant theme swap ═══ */

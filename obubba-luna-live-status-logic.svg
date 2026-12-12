@@ -32,7 +32,7 @@
   </g>
   <circle cx="126" cy="193" r="27" fill="#fff" opacity=".9"/>
   <path d="M117 188c0-7 6-12 13-12s13 5 13 12-6 12-13 12h-4l-7 7 2-9c-3-2-4-6-4-10Z" fill="none" stroke="#8a668f" stroke-width="3" stroke-linejoin="round"/>
-  <text x="173" y="185" class="serif h2">“Is Oliver asleep?”</text>
+  <text x="173" y="185" class="serif h2">“Is Leo asleep?”</text>
   <text x="173" y="214" class="sans body muted">Recognised as a present-moment question after the safety-language gate.</text>
   <rect x="901" y="171" width="185" height="44" rx="22" fill="#34465f"/>
   <text x="993.5" y="198" class="sans small bold white center">NO MODEL CALL</text>
