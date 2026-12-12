@@ -153,3 +153,24 @@
     if (star) el.prepend(star);
   });
 })();
+
+// Gift price outside the gift page (12 Dec 2026): sentences quote the gift as
+// <span data-gift-price-inline>£69.99</span>. The server decides the currency
+// from the visitor's country, exactly as gift/gift.js does; US visitors see
+// $79.99, everyone else keeps pounds. Asked once per browser session.
+(() => {
+  const els = document.querySelectorAll('[data-gift-price-inline]');
+  if (!els.length || document.getElementById('gift-buy-form')) return;
+  const apply = (c) => { if (c === 'USD') els.forEach((el) => { el.textContent = '$79.99'; }); };
+  let cur = null;
+  try { cur = sessionStorage.getItem('obGiftCurrency'); } catch (e) {}
+  if (cur) { apply(cur); return; }
+  fetch('https://us-central1-obubba-d9ccc.cloudfunctions.net/createGiftCheckout', { method: 'GET' })
+    .then((r) => r.json())
+    .then((j) => {
+      cur = j && j.ok && j.currency === 'USD' ? 'USD' : 'GBP';
+      try { sessionStorage.setItem('obGiftCurrency', cur); } catch (e) {}
+      apply(cur);
+    })
+    .catch(() => {});
+})();
