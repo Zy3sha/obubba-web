@@ -72,32 +72,18 @@
   function initBuy() {
     var form = $('gift-buy-form');
     if (!form) return;
-    // The buyer pays in pounds or US dollars. A visitor whose browser says
-    // United States starts on dollars; everyone else on pounds. The price
-    // shown, and whether the gift can be bought, follow the currency chosen:
-    // a currency with no price set shows no price and leaves the button off.
+    // The buyer pays in pounds, or in US dollars if she is in the United
+    // States. Which one is the SERVER's decision, from the country the
+    // request comes from: the page asks it, shows that price, and has no
+    // way to choose (Owner, 2 Dec 2026: the dollar price is for US visitors
+    // only). Until it has answered no price is shown and the button is off.
+    // No answer, or an unknown country, is pounds.
     var prices = cfg.prices || {};
-    var gbp = $('gift-currency-gbp'), usd = $('gift-currency-usd');
-    function region() {
-      var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
-      var m = /[-_]([A-Za-z]{2})\b/.exec(String(langs[0] || ''));
-      return m ? m[1].toUpperCase() : '';
-    }
-    // A currency can be chosen only when it has a price. While dollars have
-    // none (the owner has not set one), everyone starts on pounds and the
-    // "Pay in" choice is hidden, so nobody is shown "not on sale" for a
-    // currency that is simply not offered yet (Manager, 19 Nov 2026).
     function priced(c) { var p = prices[c]; return !!(p && p.display); }
-    var bothPriced = priced('GBP') && priced('USD');
-    if (usd && gbp) {
-      if (bothPriced) { if (region() === 'US') usd.checked = true; }
-      else if (priced('USD') && !priced('GBP')) usd.checked = true;
-      else gbp.checked = true;
-      var choice = $('gift-currency');
-      if (choice) choice.hidden = !bothPriced;
-    }
-    function currency() { return usd && usd.checked ? 'USD' : 'GBP'; }
+    var answered = '';
+    function currency() { return answered === 'USD' && priced('USD') ? 'USD' : 'GBP'; }
     function priceNow() {
+      if (!answered) return '';
       var p = prices[currency()];
       if (p && p.display) return p.display;
       // The single price from before two currencies, which was in pounds.
@@ -110,13 +96,21 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-gift-price]'), function (el) {
         el.textContent = price; el.hidden = !price;
       });
+      // The same price where a sentence on the page states it. These are
+      // written in pounds in the HTML and only ever replaced, never hidden.
+      if (price) Array.prototype.forEach.call(document.querySelectorAll('[data-gift-price-inline]'), function (el) {
+        el.textContent = price;
+      });
       onSale = !!(price && cfg.checkoutEnabled);
-      show($('gift-not-on-sale'), !onSale);
+      // While the server has not answered, the gift is not "not on sale".
+      show($('gift-not-on-sale'), !!answered && !onSale);
       if (button) button.disabled = !onSale;
     }
-    if (gbp) gbp.addEventListener('change', showPrice);
-    if (usd) usd.addEventListener('change', showPrice);
     showPrice();
+    call('/createGiftCheckout', { method: 'GET' })
+      .then(function (r) { answered = r && r.ok && r.currency === 'USD' ? 'USD' : 'GBP'; })
+      .catch(function () { answered = 'GBP'; })
+      .then(showPrice);
 
     var toThem = $('gift-send-them');
     var toMe = $('gift-send-me');
@@ -170,6 +164,7 @@
         // The buyer's choice of card front: christmas_red, christmas_gold or
         // everyday. Only offered in the Christmas window; otherwise everyday.
         cardDesign: picked && CARD_ART[picked.value] ? picked.value : 'everyday',
+        // What she was shown. The server charges by her country, whatever this says.
         currency: currency(),
         buyerEmail: (($('gift-buyer-email') || {}).value || '').trim(),
         months: cfg.months || 12,
