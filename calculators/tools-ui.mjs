@@ -128,6 +128,9 @@ const track = (name, slug) => { try { window.gtag?.('event', name, { tool: slug,
 document.querySelectorAll('form.g-form').forEach((form) => {
   const slug = form.dataset.tool; const box = form.parentElement.querySelector('.g-result');
   const resultCta = slug === 'bedtime-calculator' ? bedtimeLanding : null;
+  // A prompt that only appears with a result, and never inside someone else's embed.
+  const plainCta = resultCta ? null : form.parentElement.querySelector('[data-cta-position=after_result]');
+  const showPlainCta = () => { if (plainCta && !document.documentElement.classList.contains('g-embed')) plainCta.hidden = false; };
   const run = (save) => {
     if (resultCta && !form.last.validity.valid) {
       box.hidden = true;
@@ -139,6 +142,7 @@ document.querySelectorAll('form.g-form').forEach((form) => {
     box.innerHTML = html + actions();
     box.hidden = false;
     if (save && !resultCta) writeState(form);
+    showPlainCta();
     return true;
   };
   form.addEventListener('submit', (event) => {
@@ -147,6 +151,7 @@ document.querySelectorAll('form.g-form').forEach((form) => {
       resultCta.hidden = false;
       resultCta.dispatchEvent(new Event('ob-calculator-completed'));
     }
+    if (plainCta && !plainCta.hidden) plainCta.dispatchEvent(new Event('ob-calculator-completed'));
     track('tool_use', slug);
   });
   // Live update once the parent has asked once, so changing an input re-plans instantly.
