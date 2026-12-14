@@ -54,6 +54,12 @@
     gtag('set', 'allow_ad_personalization_signals', false);
     gtag('js', new Date());
     gtag('config', 'G-Y7CHSL1YHZ', { page_location: location.origin + location.pathname, page_referrer: '' });
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a.store');
+      if (!link) return;
+      var store = link.hostname === 'apps.apple.com' ? 'ios' : (link.hostname === 'play.google.com' ? 'android' : null);
+      if (store) gtag('event', 'store_click', { store: store, page_path: '/invite', transport_type: 'beacon' });
+    });
   </script>
 </head>
 <body>
