@@ -33,6 +33,7 @@
 
 ## Free tools and reference library
 
+- Feeding app pages in other languages (breast timer for each side, bottles, pumping and nappies; every log and sharing with a partner are free): [Español](https://obubba.com/es/app-lactancia.html), [Português](https://obubba.com/pt/app-amamentacao.html), [Deutsch](https://obubba.com/de/still-app.html), [Français](https://obubba.com/fr/application-allaitement.html), [Italiano](https://obubba.com/it/app-allattamento.html).
 - [Free baby sleep calculators](https://obubba.com/calculators/): 11 free calculators (sleep schedule maker, wake windows, night waking checker, bedtime, sleep needs, regressions, nap transitions, formula amounts, WHO growth percentiles, corrected age, due date) in English, Spanish, French, German, Portuguese and Italian. They use the same age tables as the OBubba app.
 - [First foods database](https://obubba.com/first-foods/): over 400 foods, each with when to start, how to serve at 6, 9 and 12 months, choking safety, allergens and key nutrients, written to NHS and Food Standards Agency guidance.
 - [Allergen guides](https://obubba.com/allergens/): how to introduce each of the UK 14 major allergens.
